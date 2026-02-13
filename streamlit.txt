@@ -1,0 +1,5 @@
+DO NOT USE JAVASCRIPT OR NPM OR ANY JS RELATED FILES
+Given feature_desc.txt (contains statistical information about features) and pipeline_definitions.txt (contains information about 
+sklearn.pipeline), I want you to create 3 PYTHON FILES - app.py(Streamlit-only logic) and middleware.py(contains functions to process 
+user input) and variables.py(contains global acess variables - feature_stats, class_labels{CONFIRMED, CANDIDATE, NOT_CANDIDATE} and 
+other long line consuming variables). The goal is to create a streamlit app that takes in user i/p derive useful graphs.

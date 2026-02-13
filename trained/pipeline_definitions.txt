@@ -1,0 +1,27 @@
+base_pipeline = Pipeline([
+    ("feat_eng", FunctionTransformer(feature_engineer, validate=False)),
+    ("prep", ColumnTransformer([
+        ("num", RobustScaler(), X_train.columns),
+    ], remainder="drop")),
+    ("feat_sel", SelectKBest(score_func=mutual_info_classif, k=20))
+])
+
+xgb_pipeline = Pipeline([
+    ("base", base_pipeline),
+    ("clf", xgb.XGBClassifier(objective="multi:softprob", num_class=3, eval_metric="mlogloss"))
+])
+
+cat_pipeline = Pipeline([
+    ("base", base_pipeline),
+    ("clf", cb.CatBoostClassifier(loss_function="MultiClass", verbose=False))
+])
+
+light_pipeline = Pipeline([
+    ("base", base_pipeline),
+    ("clf", lgb.LGBMClassifier(objective="multiclass"))
+])
+
+voting_pipeline = VotingClassifier(
+    estimators=[('xgb', xgb_pipeline), ('cb', cat_pipeline)],
+    voting='soft'
+)
